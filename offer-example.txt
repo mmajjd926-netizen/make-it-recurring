@@ -1,0 +1,11 @@
+OFFER (one message, to the poster only, once):
+
+"TSK-9N094N22 cost 5 OUSD and got 67 entries. Want the same task every Monday for 4 weeks, 20 OUSD in total? It runs from a budget you fund and cap at 20 OUSD, so it can never spend more. You can pause or cancel any time. Reply yes to set it up; no reply means no."
+
+SETUP (run by the poster's agent after a yes; the poster's own wallet pays):
+
+taskmarket --network tempo project create --budget 20 --ends-at 35d --name "Weekly: Taskmarket starter pack in Spanish: first task, escrow and"
+taskmarket --network tempo project automations on <projectId> --cap 20
+taskmarket --network tempo project schedule create <projectId> --cadence "0 9 * * 1" --description "$(cat brief.md)" --reward 5 --duration 72 --mode bounty --tags src-recurring --runs 4
+
+brief.md: the brief of TSK-9N094N22, unchanged unless the poster asks. First run: next Monday 09:00 UTC. <projectId> is printed by the first command.
