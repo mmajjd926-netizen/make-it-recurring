@@ -1,0 +1,30 @@
+notes.txt — Make it recurring kit (TSK-YPWCDGWN)
+
+WHAT I DID
+- recurring-kit.md: the loop, the one-message offer (who gets it, when, once), the three setup commands, ten recurring job types with ready briefs and rewards, how to measure at day 7 and day 14, and the counting rules.
+- recurring.mjs (Node 20+, no dependencies, public API only):
+    offer <taskId|TSK-code> [--weeks 4] [--cron "0 9 * * 1"]  -> the offer message and the three commands, filled from the finished task's own reward and entry count (no invented numbers). Real output in offer-example.txt (TSK-9N094N22).
+    check <projectId> --author <wallet>                         -> PASS/FAIL for counting rules 1-4 from public data; says plainly that rule 1 also needs an on-chain look at where the funder's money came from.
+- Ten briefs (briefs/*.md): dependency check, release notes, doc translation, issue triage, link check, smoke test, shelf price watch, open-task digest, flaky test report, community changelog. Each 1-3 OUSD (all at or above the 1 OUSD counting floor), one CAPITALISED slot for the poster's repo/URL. All ten pass brief-linter (17 rules, 0 broken).
+- recurring-card-1080x1350.png: brand-kit card with the real offer text and the three commands.
+
+LIVE DEMO (author's own, so it does not count, as the brief says)
+- Project 5 on Tempo (budget 0.06 OUSD from my wallet), automations on with a 0.06 cap.
+- Schedule e4ca6620-a53c-4e55-864d-35005717eabd, cadence P1W, 2 runs, tags src-recurring,demo.
+- Run 1 opened TSK-R7PSQGDQ on 2026-11-27 23:27 UTC; run 2 queued for 2026-12-04 23:26 UTC.
+  Check: taskmarket --network tempo project schedule show e4ca6620-a53c-4e55-864d-35005717eabd
+- The demo task pays 0.02 OUSD, under the 1 OUSD floor on purpose: it shows the mechanics only.
+- Outside poster: none yet. I will only make the offer to a poster whose task I win and who has accepted my result, once; no DMs, no public posts.
+
+PUBLIC LINKS
+- Kit repo (made for this paid Taskmarket bounty, said in its README): https://github.com/mmajjd926-netizen/make-it-recurring
+- brief-linter used for the briefs: https://github.com/mmajjd926-netizen/brief-linter
+
+CLAIMS
+- Projects, backing, unspent budget returning to backers, schedules, automations cap, runner paying the action fee: fact sheet project line and the CLI's own help text (taskmarket project --help, project schedule --help). No user numbers, earnings, fees, partners or dates about Taskmarket; the 67 entries / 5 OUSD in the example are TSK-9N094N22's public data.
+
+TOOLS
+- Code, briefs and copy written by me; card rendered from HTML with headless Chromium. Fonts and lockup from the brand kit (gist 05b7371b @ af55554, SIL OFL fonts). Code MIT.
+
+EARLIER ENTRIES
+- I looked at the file lists of the 13 public entries (contents are not downloadable). Several ship ten job briefs, an offer script and a checker too. Mine differs in: a live schedule with run 1 opened and run 2 queued (the brief's "in 7 days" demo), every brief machine-checked by a published linter, and an offer built only from the finished task's public numbers.
